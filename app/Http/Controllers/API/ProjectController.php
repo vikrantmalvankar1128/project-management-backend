@@ -17,7 +17,8 @@ class ProjectController extends Controller
     public function index()
     {
         //
-        return response()->json(Project::all(),200);
+        $projects = Project::where('user_id', auth()->id())->get();
+        return response()->json($projects,200);
     }
 
     /**
@@ -38,7 +39,12 @@ class ProjectController extends Controller
            ], 400); 
         }
 
-        $project = Project::create($request->all());
+        $data['name'] = $request->name;
+        $data['description'] = $request->description;
+        $data['due_date'] = $request->due_date;
+        $data['user_id'] = auth()->id(); //assign logged in user ID
+
+        $project = Project::create($data);
 
         return response()->json($project, 201);
     }
@@ -49,7 +55,7 @@ class ProjectController extends Controller
     public function show(string $id)
     {
         //
-        $project = Project::find($id);
+        $project = Project::with('tasks')->find($id);
         if(!$project){
             return response()->json([
                 'message' => 'Project Not Found'
@@ -86,6 +92,7 @@ class ProjectController extends Controller
         $project->name = $request->name;
         $project->description = $request->description;
         $project->due_date = $request->due_date;
+        $project->user_id = auth()->id();
 
         $project->save();
 
