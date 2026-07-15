@@ -23,9 +23,9 @@ jobs:
     - name: Deploy Code via SSH & Run Production Commands
       uses: appleboy/ssh-action@v1.0.3
       with:
-        host: 82.25.106.184
-        username: u182475428
-        key: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC+6Lu12c+WpA3Yvz8o26vAwd8hz6yecWVTXTsKaCQjYvR8b9/daUemxFbIB5dAxv0K7x/tiYyYCSJL5c7jE/T5+N/I8U6K1RADnIgIWZfPGz5mx5Ak/sJ69WIZFLbgMds3vSi0iZeekJTJtj5zj9h6yM70vg5Xk89zE60lwOhfUNwP6Q8vU++YmMZrgW5zTYWATDlR2SxR7am7STgexuBWiOljfg6jD2B0WQgBp71Gb/WvIp1fB/+6x/3elvTJHvf9IXc3/pNzwBlKZx8P7ZS/nEfm79zFL0HYCaMtu+KNPkQZkfNyZkT0t8JR7mJw4Mrl1mDDC/cXx3D+kuQWeFRaDPPA9SuKxBwx9eBBxtEP/HLTMnP+Asxjtc8kbiqj4dI6/2yn08mP89fY6nntKx5rpt5n/bkAPbXz/xUyF7mV8NvG1606P58b6rGPvgSLNE986cUuoy2H2JTJiQttzu4lIOZlVqyKux6IMEctPR/knLMEHiAXOKdKlsSGkzt1nAs= u182475428@in-mum-web671.main-hosting.eu
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USERNAME }}
+        key: ${{ secrets.SSH_KEY }}
         port: 65002 # Hostinger default SSH port is usually 65002
         script: |
           # Navigate to your application root directory
