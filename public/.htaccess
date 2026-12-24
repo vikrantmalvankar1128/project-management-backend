@@ -1,3 +1,5 @@
+DirectoryIndex index.html index.php
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
@@ -18,8 +20,17 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
-    # Send Requests To Front Controller...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f
+    # Laravel API and health checks
+    RewriteCond %{REQUEST_URI} (^|/)api(/|$) [OR]
+    RewriteCond %{REQUEST_URI} (^|/)up$ [OR]
+    RewriteCond %{REQUEST_URI} /sanctum/
     RewriteRule ^ index.php [L]
+
+    # Serve existing frontend assets
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # React landing page and client-side routes
+    RewriteRule ^ index.html [L]
 </IfModule>

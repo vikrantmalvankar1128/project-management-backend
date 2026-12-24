@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    'node' => [
+        'url' => env('NODE_SERVICE_URL'),
+        'secret' => env('NODE_SERVICE_SECRET'),
+    ],
+
+    'http_retry' => [
+        'attempts' => (int) env('HTTP_RETRY_ATTEMPTS', 3),
+        'base_delay_ms' => (int) env('HTTP_RETRY_BASE_DELAY_MS', 200),
+        'max_delay_ms' => (int) env('HTTP_RETRY_MAX_DELAY_MS', 4000),
+        'sleep' => env('HTTP_RETRY_SLEEP', true),
+    ],
+
 ];

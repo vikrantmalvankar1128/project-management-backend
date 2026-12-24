@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Laravel API, health, and Sanctum
+    RewriteRule ^api(/.*)?$ public/index.php [L]
+    RewriteRule ^up$ public/index.php [L]
+    RewriteRule ^sanctum(/.*)?$ public/index.php [L]
+
+    # Frontend assets and React routes
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
